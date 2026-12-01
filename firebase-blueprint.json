@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile, usage tracking, and budget governance settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "dailyTokenLimit": { "type": "integer" },
+        "monthlyBudgetUsd": { "type": "number" },
+        "tokensUsedToday": { "type": "integer" },
+        "totalRequests": { "type": "integer" },
+        "imagesGenerated": { "type": "integer" },
+        "emergencyStop": { "type": "boolean" },
+        "preferredModel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "dailyTokenLimit", "monthlyBudgetUsd", "tokensUsedToday", "totalRequests", "imagesGenerated", "emergencyStop", "preferredModel", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "AI workspace project created across Nexora departments.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "department": { "type": "string" },
+        "summary": { "type": "string" },
+        "agentName": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "ARCHIVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "department", "summary", "agentName", "status", "createdAt", "updatedAt"]
+    },
+    "AgentTask": {
+      "title": "AgentTask",
+      "description": "Orchestrated task executed by Nexora Brain and specialist agents.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "category": { "type": "string" },
+        "assignedAgentId": { "type": "string" },
+        "assignedAgentName": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "status": { "type": "string", "enum": ["QUEUED", "RUNNING", "WAITING_APPROVAL", "COMPLETED", "FAILED", "CANCELLED"] },
+        "planSteps": { "type": "array" },
+        "resultContent": { "type": "string" },
+        "requiresApproval": { "type": "boolean" },
+        "tokensEstimated": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "prompt", "category", "assignedAgentId", "assignedAgentName", "modelUsed", "status", "planSteps", "resultContent", "requiresApproval", "tokensEstimated", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI Assistant conversation thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "agentId": { "type": "string" },
+        "agentName": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "agentId", "agentName", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a conversation thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model", "system"] },
+        "agentName": { "type": "string" },
+        "content": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "agentName", "content", "modelUsed", "createdAt"]
+    },
+    "Workflow": {
+      "title": "Workflow",
+      "description": "Automated multi-step workflow pipeline.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "triggerType": { "type": "string" },
+        "steps": { "type": "array" },
+        "status": { "type": "string", "enum": ["IDLE", "RUNNING", "PAUSED", "COMPLETED", "FAILED"] },
+        "runCount": { "type": "integer" },
+        "lastRunLog": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "description", "triggerType", "steps", "status", "runCount", "lastRunLog", "createdAt", "updatedAt"]
+    },
+    "KnowledgeEntry": {
+      "title": "KnowledgeEntry",
+      "description": "Private personal memory and knowledge base item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "content": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "content", "tags", "createdAt", "updatedAt"]
+    },
+    "ProviderConfig": {
+      "title": "ProviderConfig",
+      "description": "External AI or integration provider configuration metadata (never stores raw secret keys).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["LLM", "IMAGE", "VIDEO", "AUDIO", "SEARCH", "AUTOMATION", "SOCIAL"] },
+        "endpointUrl": { "type": "string" },
+        "selectedModel": { "type": "string" },
+        "status": { "type": "string", "enum": ["CONNECTED", "CONFIGURED", "DISCONNECTED", "ERROR"] },
+        "lastCheckedNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "endpointUrl", "selectedModel", "status", "lastCheckedNote", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile, budget limits, and usage counters."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Owner-only AI workspace projects."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AgentTask" },
+      "description": "Owner-only autonomous multi-agent tasks."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Owner-only AI assistant conversations."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Owner-only messages within a conversation."
+    },
+    "/users/{userId}/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/Workflow" },
+      "description": "Owner-only automation workflows."
+    },
+    "/users/{userId}/knowledge/{entryId}": {
+      "schema": { "$ref": "#/entities/KnowledgeEntry" },
+      "description": "Owner-only personal memory & knowledge base."
+    },
+    "/users/{userId}/providers/{providerId}": {
+      "schema": { "$ref": "#/entities/ProviderConfig" },
+      "description": "Owner-only integration provider connection settings."
+    }
+  }
+}
